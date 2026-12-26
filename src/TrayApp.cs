@@ -3,7 +3,7 @@ using Windows.Media.Devices;
 
 namespace AirPodsTray;
 
-public sealed class TrayApp : ApplicationContext
+public sealed partial class TrayApp : ApplicationContext
 {
     internal const int LowBattery = 20;
     private const int TicksPerMinute = 12; // 每 5 秒一次
@@ -46,6 +46,7 @@ public sealed class TrayApp : ApplicationContext
 
         var options = CreateOptions();
         _flyout = new FlyoutForm(options, CaptureDiagnostics);
+        _flyout.UpdateRequested += () => RequestUpdate();
         _flyout.SettingsOpened += () => _popupTimer.Stop();
         _tray.ContextMenuStrip = BuildMenu(options);
         _tray.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) ToggleFlyout(); };
@@ -86,7 +87,11 @@ public sealed class TrayApp : ApplicationContext
         if (_suspended || _exiting) return;
         // 每分鐘重讀一次配對資料，新配對的耳機不必重開程式。
         var everyMinute = _ticks++ % TicksPerMinute == 0;
-        if (everyMinute) LoadPairedDevices();
+        if (everyMinute)
+        {
+            LoadPairedDevices();
+            if (_settings.CheckForUpdates && DateTime.UtcNow >= _nextUpdateCheck) CheckForUpdates(background: true);
+        }
         UpdateScanner();
         _tracker.Tick(DateTime.UtcNow);
         _playback.Tick(DateTime.UtcNow);
@@ -284,6 +289,12 @@ public sealed class TrayApp : ApplicationContext
             _settings.KeepAwake = v;
             UpdateKeepAwake();
         }, "戴著耳機時持續播放無聲音訊。播放期間電腦不會自動睡眠，耳機也會稍微耗電。"),
+        Option(OptionIcon.Updates, "自動檢查更新", () => _settings.CheckForUpdates, enabled =>
+        {
+            _settings.CheckForUpdates = enabled;
+            if (enabled) _nextUpdateCheck = DateTime.UtcNow;
+            else if (_backgroundCheck) _updateCancellation?.Cancel();
+        }, "啟動約一分鐘後向 GitHub 查詢正式版，之後每天檢查。按下更新才會下載。"),
         new(OptionIcon.Power, "開機自動啟動", () => AutoStart.Enabled, () =>
         {
             try { AutoStart.Enabled = !AutoStart.Enabled; }
@@ -313,11 +324,14 @@ public sealed class TrayApp : ApplicationContext
             menu.Items.Add(item);
         }
         menu.Items.Add(new ToolStripSeparator());
+        _updateItem.Click += (_, _) => _ui.Post(_ => RequestUpdate(), null);
+        menu.Items.Add(_updateItem);
         menu.Items.Add("關於與診斷", null, (_, _) => _ui.Post(_ =>
         {
             if (!_exiting) _flyout.ShowAbout(_tracker.State, Waiting);
         }, null));
-        menu.Items.Add("結束", null, (_, _) => ExitThread());
+        var quit = menu.Items.Add("結束", null, (_, _) => ExitThread());
+        menu.Opening += (_, _) => quit.Enabled = !_installing;
         return menu;
     }
 
@@ -340,6 +354,7 @@ public sealed class TrayApp : ApplicationContext
     protected override void ExitThreadCore()
     {
         _exiting = true;
+        _updateCancellation?.Cancel();
         _scanVersion++;
         _playback.Reset();
         _keepAwake.Dispose();

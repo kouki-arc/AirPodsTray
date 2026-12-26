@@ -93,11 +93,27 @@ public sealed class DiagnosticTests
                 var copy = Button("複製診斷資訊");
                 var refresh = Button("重新整理");
                 var about = Button("關於與診斷");
+                var update = Button("檢查更新");
+                int updateClicks = 0;
+                f.UpdateRequested += () => updateClicks++;
+                Assert.False(update.Visible);
                 Assert.False(about.Visible);
                 Assert.Equal(0, reads);
                 nav.PerformClick();
-                Assert.True(about.Visible);
+                Assert.True(about.Visible && update.Visible);
+                update.PerformClick();
+                Assert.Equal(1, updateClicks);
+                Assert.Equal(0, reads);
+                f.ShowUpdateAction("取消下載");
+                foreach (float scale in new[] { 1f, 1.25f, 1.5f, 2f })
+                {
+                    f.Arrange(scale);
+                    Assert.True(f.ClientRectangle.Contains(update.Bounds));
+                    Assert.True(update.Left >= 160 * scale);
+                    Assert.True(update.Right <= about.Left);
+                }
                 about.PerformClick();
+                Assert.False(update.Visible);
                 Assert.True(refresh.Visible && copy.Visible);
                 Assert.Equal(1, reads);
                 Assert.Null(clipboard);
@@ -145,4 +161,3 @@ public sealed class DiagnosticTests
         await finished.Task.WaitAsync(TimeSpan.FromSeconds(20));
     }
 }
-

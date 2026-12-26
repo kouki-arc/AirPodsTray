@@ -13,6 +13,9 @@ public sealed class FlyoutForm : Form
     private const int CornerDiameter = 42;
     private enum Page { Battery, Settings, About }
     private readonly NavigationButton _nav = new();
+    private readonly CardAction _update = new("檢查更新");
+    internal event Action? UpdateRequested;
+    internal void ShowUpdateAction(string label) => _update.Text = label;
     private readonly CardAction _about = new("關於與診斷");
     private readonly CardAction _refresh = new("重新整理");
     private readonly CardAction _copy = new("複製診斷資訊", primary: true);
@@ -42,6 +45,7 @@ public sealed class FlyoutForm : Form
         StartPosition = FormStartPosition.Manual;
         Text = "AirPods 電量";
         _nav.Click += (_, _) => SwitchPage(_page != Page.Settings);
+        _update.Click += (_, _) => UpdateRequested?.Invoke();
         _about.Click += (_, _) => Navigate(Page.About);
         _refresh.Click += (_, _) => RefreshSnapshot();
         _copy.Click += (_, _) => CopySnapshot();
@@ -53,7 +57,7 @@ public sealed class FlyoutForm : Form
             _rows.Add(row);
             Controls.Add(row);
         }
-        Controls.AddRange([_about, _refresh, _copy]);
+        Controls.AddRange([_about, _refresh, _copy, _update]);
     }
 
     protected override void Dispose(bool disposing)
@@ -170,7 +174,7 @@ public sealed class FlyoutForm : Form
         AccessibleDescription = null;
         if (page == Page.About) RefreshSnapshot();
         else AccessibleName = settings ? "AirPodsTray 設定" : Describe(_state, _waiting);
-        _about.Visible = settings;
+        _update.Visible = _about.Visible = settings;
         _refresh.Visible = _copy.Visible = page == Page.About;
         foreach (var row in _rows)
         {
@@ -214,7 +218,8 @@ public sealed class FlyoutForm : Form
         ClientSize = new Size(Px(320), Px(height));
         bool back = _page != Page.Battery;
         _nav.SetBounds(Px(back ? 11 : 276), Px(back ? 8 : 10), Px(30), Px(30));
-        _about.SetBounds(Px(220), Px(7), Px(88), Px(28));
+        _update.SetBounds(Px(162), Px(7), Px(62), Px(28));
+        _about.SetBounds(Px(224), Px(7), Px(84), Px(28));
         _refresh.SetBounds(Px(236), Px(72), Px(74), Px(28));
         _copy.SetBounds(Px(16), Px(_page == Page.About ? 288 : 0), Px(288), Px(36));
         for (var i = 0; i < _rows.Count; i++)

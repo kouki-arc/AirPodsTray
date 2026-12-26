@@ -2,7 +2,7 @@ using System.Drawing.Drawing2D;
 
 namespace AirPodsTray;
 
-internal enum OptionIcon { Pause, Case, Bell, Sound, Power }
+internal enum OptionIcon { Pause, Case, Bell, Sound, Updates, Power }
 internal sealed record TrayOption(OptionIcon Icon, string Label, Func<bool> Read, Action Toggle, string Hint = "");
 
 internal readonly record struct CardColors(Color Surface, Color Ink, Color Muted, Color Border,
@@ -172,6 +172,12 @@ internal sealed class OptionRow : CheckBox
                 g.DrawPolygon(p, new Point[] { new(1, 6), new(4, 6), new(8, 3), new(8, 13), new(4, 10), new(1, 10) });
                 g.DrawArc(p, 5, 4, 7, 8, -44, 88);
                 g.DrawArc(p, 2, 1, 13, 14, -44, 88);
+                break;
+            case OptionIcon.Updates:
+                g.DrawArc(p, 1, 1, 14, 14, -95, 305);
+                g.DrawLines(p, new Point[] { new(1, 2), new(1, 6), new(5, 6) });
+                g.DrawLine(p, 8, 5, 8, 11);
+                g.DrawLines(p, new Point[] { new(5, 8), new(8, 11), new(11, 8) });
                 break;
             case OptionIcon.Power:
                 g.DrawArc(p, 2, 3, 12, 12, -55, 290);

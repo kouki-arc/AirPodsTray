@@ -49,4 +49,4 @@ AirPodsTray 專案本身的程式碼及圖稿採用 [MIT 授權](../LICENSE)。W
 
 - 曾閱讀 [BatteryHub 的 AAP 文件](https://github.com/BigTiger12688/BatteryHub/blob/4cee65961e93e16ac53742091b872f484bfc58f7/docs/airpods-aap.en.md) 和 [Wireless Device Battery Monitor 的 AAP 文件](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/blob/c46ba83205b33097d26b7e22fb43f7fad679c5ec/docs/airpods-aap.md)，了解取得更細電量刻度的方法。目前仍讀取藍牙低功耗廣播，電量以 10% 為一格。
 - 比較過 [windows-rs](https://github.com/microsoft/windows-rs) 與 [Tauri](https://v2.tauri.app/distribute/windows-installer/) 的 Windows 開發及封裝方式，最後保留 C# 和 Windows Forms。
-- 曾評估 [Velopack](https://github.com/velopack/velopack) 的自動更新機制。目前採用手動更新，沒有排定導入時間。
+- 曾評估 [Velopack](https://github.com/velopack/velopack)。為保留現有免安裝版，程式直接查詢 [GitHub Releases API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)，利用 .NET 內建功能下載及核對更新包。
