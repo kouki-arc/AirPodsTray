@@ -1,0 +1,22 @@
+bin/
+obj/
+app/
+.vs/
+*.user
+settings.ini
+settings.ini.*.tmp
+error.log
+
+# Test reports and diagnostics
+TestResults/
+*.trx
+*.binlog
+*.dmp
+*.mdmp
+
+# Local configuration and signing keys
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12

@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- 縮短輸出路徑，避免超過 Windows 的 260 字元上限 -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- 不把建置者電腦上的資料夾路徑寫進執行檔 -->
+    <Deterministic>true</Deterministic>
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>
