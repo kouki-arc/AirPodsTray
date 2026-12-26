@@ -1,14 +1,16 @@
 <h1 align="center">
-  <img src="docs/cover.jpg" width="560" alt="AirPodsTray — AirPods battery for Windows">
+  <img src="docs/cover.jpg" width="100%" alt="AirPodsTray — AirPods battery for Windows">
 </h1>
 
 AirPodsTray 是一個常駐在 Windows 系統匣的 AirPods 電量小工具。
 
 我原本只是做給自己用的。平常用電腦時，我想瞄一眼就知道左右耳和充電盒還有多少電，拿下耳機時也希望音樂能自動暫停。後來想想，或許也有人需要，就把它整理出來分享。
 
+**AirPodsTray 的程式碼全由 AI 撰寫。** 第一版由 Claude Code 開發，後續由 Codex 接手修改、除錯和補上測試。我負責提出需求、決定介面和操作方式，再用自己的 AirPods 實測，遇到問題就回報給 AI 修改。
+
 **這個專案沒有固定的更新計畫。** 之後如果我自己遇到問題或有新需求，可能會再改，也可能就停在這個版本。歡迎回報問題，但我不一定有時間回覆或修正。
 
-*A lightweight Windows tray app that shows AirPods battery levels, pauses media when you take an earbud out, and can keep the Bluetooth audio link awake. The interface is in Traditional Chinese. I built it for my own use and may not update it further.*
+*A lightweight Windows tray app that shows AirPods battery levels, pauses media when you take an earbud out, and can keep the Bluetooth audio link awake. The interface is in Traditional Chinese. Claude Code and Codex wrote all the app code. I chose the features and design and tested the app with my own AirPods. This is a personal project and may not receive further updates.*
 
 ## 功能
 
@@ -117,9 +119,9 @@ dotnet publish src -c Release -p:PublishProfile=Portable
 
 ## 參考專案與致謝
 
-我原本用的是 [AirPodsDesktop](https://github.com/SpriteOvO/AirPodsDesktop)。動手寫 AirPodsTray 時，它的[藍牙廣播解析](https://github.com/SpriteOvO/AirPodsDesktop/blob/main/Source/Core/AppleCP.cpp)幫我弄懂怎麼分辨左右耳、讀取電量，以及判斷充電、配戴和開蓋狀態。我也參考了它[用無聲音訊保持連線](https://github.com/SpriteOvO/AirPodsDesktop/blob/main/Source/Core/LowAudioLatency.cpp)的做法。謝謝原作者和參與研究的開發者。
+我原本用的是 [AirPodsDesktop](https://github.com/SpriteOvO/AirPodsDesktop)。AirPodsTray 參考了它的[藍牙廣播解析](https://github.com/SpriteOvO/AirPodsDesktop/blob/main/Source/Core/AppleCP.cpp)，用來分辨左右耳、讀取電量，以及判斷充電、配戴和開蓋狀態。防止喚醒延遲的功能也參考了它[用無聲音訊保持連線](https://github.com/SpriteOvO/AirPodsDesktop/blob/main/Source/Core/LowAudioLatency.cpp)的做法。謝謝原作者和參與研究的開發者。
 
-後來處理單耳放回盒內、電量停止更新，以及附近有多副耳機的情況時，我也參考了這些專案。
+後來處理單耳放回盒內、電量停止更新，以及附近有多副耳機的情況時，也參考了這些專案。
 
 | 專案 | 參考內容 |
 |---|---|
@@ -129,6 +131,6 @@ dotnet publish src -c Release -p:PublishProfile=Portable
 
 電量小卡的設計參考了 [VoltAgent 的 Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) 整理的 Apple 設計風格。小卡裡的耳機和充電盒插圖是為這個專案繪製的。首頁封面以專案圖示和小卡為參考，由 ChatGPT 生成。
 
-AirPodsTray 使用 C# 自行實作。[詳細參考清單](docs/third-party.md#參考專案與資料來源)列出了參考的原始碼、機型對照資料和評估過的其他方案。
+AirPodsTray 以 C# 實作。[詳細參考清單](docs/third-party.md#參考專案與資料來源)列出了參考的原始碼、機型對照資料和評估過的其他方案。
 
 本專案與 Apple Inc. 無關。AirPods 是 Apple Inc. 的商標。

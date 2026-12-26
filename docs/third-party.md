@@ -1,6 +1,6 @@
 # AirPodsTray 第三方元件說明
 
-AirPodsTray 自行撰寫的程式碼及圖稿採用 [MIT 授權](../LICENSE)。Windows x64 免安裝版內附的執行階段和 Windows 元件各有適用條款。使用及轉發時請保留 LICENSE 和整個 licenses 目錄。
+AirPodsTray 專案本身的程式碼及圖稿採用 [MIT 授權](../LICENSE)。Windows x64 免安裝版內附的執行階段和 Windows 元件各有適用條款。使用及轉發時請保留 LICENSE 和整個 licenses 目錄。
 
 ## 執行階段
 
