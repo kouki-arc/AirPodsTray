@@ -1,12 +1,18 @@
-# AirPodsTray
+<h1 align="center">
+  <img src="docs/cover.jpg" width="560" alt="AirPodsTray — AirPods battery for Windows">
+</h1>
 
-輕量的 Windows AirPods 電量小工具，常駐在系統匣。
+AirPodsTray 是一個常駐在 Windows 系統匣的 AirPods 電量小工具。
 
-![淺色電量小卡](docs/flyout.png) ![深色電量小卡](docs/flyout-dark.png)
+我原本只是做給自己用的。平常用電腦時，我想瞄一眼就知道左右耳和充電盒還有多少電，拿下耳機時也希望音樂能自動暫停。後來想想，或許也有人需要，就把它整理出來分享。
 
-*A lightweight Windows tray app that shows AirPods battery levels, pauses media when you take an earbud out, and can keep the Bluetooth audio link awake. The interface is in Traditional Chinese.*
+**這個專案沒有固定的更新計畫。** 之後如果我自己遇到問題或有新需求，可能會再改，也可能就停在這個版本。歡迎回報問題，但我不一定有時間回覆或修正。
+
+*A lightweight Windows tray app that shows AirPods battery levels, pauses media when you take an earbud out, and can keep the Bluetooth audio link awake. The interface is in Traditional Chinese. I built it for my own use and may not update it further.*
 
 ## 功能
+
+![淺色電量小卡](docs/flyout.png) ![深色電量小卡](docs/flyout-dark.png)
 
 - **電量**：系統匣優先顯示未充電耳機中較低的電量，20% 以下變紅。左鍵打開小卡，分別查看左耳、右耳和充電盒。閃電表示正在充電，`--` 表示電量未知。
 - **自動暫停**：拿下耳機就暫停，5 分鐘內戴回去會繼續播放。只有 AirPods 是電腦目前的輸出裝置時才會動作。
@@ -109,8 +115,20 @@ dotnet publish src -c Release -p:PublishProfile=Portable
 
 本專案採用 [MIT 授權](LICENSE)。應用程式圖示以 C# 繪製，機型圖以向量圖稿製作。免安裝版內含的 .NET 與 Windows 元件另見[第三方元件說明](docs/third-party.md)。
 
-## 致謝與聲明
+## 參考專案與致謝
 
-AirPods 廣播沒有公開的官方文件，封包欄位的意義參考了 [AirPodsDesktop](https://github.com/SpriteOvO/AirPodsDesktop) 的研究成果，並以實際收到的封包驗證。本專案的程式碼為獨立撰寫。
+我原本用的是 [AirPodsDesktop](https://github.com/SpriteOvO/AirPodsDesktop)。動手寫 AirPodsTray 時，它的[藍牙廣播解析](https://github.com/SpriteOvO/AirPodsDesktop/blob/main/Source/Core/AppleCP.cpp)幫我弄懂怎麼分辨左右耳、讀取電量，以及判斷充電、配戴和開蓋狀態。我也參考了它[用無聲音訊保持連線](https://github.com/SpriteOvO/AirPodsDesktop/blob/main/Source/Core/LowAudioLatency.cpp)的做法。謝謝原作者和參與研究的開發者。
+
+後來處理單耳放回盒內、電量停止更新，以及附近有多副耳機的情況時，我也參考了這些專案。
+
+| 專案 | 參考內容 |
+|---|---|
+| [BatteryHub](https://github.com/BigTiger12688/BatteryHub) | 分別記錄左右耳和充電盒最後一次收到電量的時間。 |
+| [Wireless Device Battery Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) | 比較廣播訊號強度與收到封包的時間，篩掉過弱或過期的訊號。 |
+| [HaloBattery](https://github.com/HeyOkay/HaloBattery) | 用灰色區分舊讀值與即時電量。AirPodsTray 另外加了虛線環和上次更新時間。 |
+
+電量小卡的設計參考了 [VoltAgent 的 Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) 整理的 Apple 設計風格。小卡裡的耳機和充電盒插圖是為這個專案繪製的。首頁封面以專案圖示和小卡為參考，由 ChatGPT 生成。
+
+AirPodsTray 使用 C# 自行實作。[詳細參考清單](docs/third-party.md#參考專案與資料來源)列出了參考的原始碼、機型對照資料和評估過的其他方案。
 
 本專案與 Apple Inc. 無關。AirPods 是 Apple Inc. 的商標。
